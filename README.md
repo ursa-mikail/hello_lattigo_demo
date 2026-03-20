@@ -1,4 +1,4 @@
-# Lattigo v6 – Holistic Homomorphic Encryption Demo
+# Lattigo v6 – Homomorphic Encryption Demo
 
 A runnable Go project that tours **10 real-world HE use-cases** and includes a
 **timing benchmark** (p50 / p95 / p99) for every operation, using
