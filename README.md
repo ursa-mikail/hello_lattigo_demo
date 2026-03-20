@@ -487,6 +487,463 @@ for formal parameter selection guidance.
 
 ---
 
-## License
+```
+ % BENCH_ITERS=50 go run -tags bench .
+┌────────────────────────────────────────────────────────────┐
+│  Lattigo v6 – HE Timing Benchmarks                         │
+│  Measures: min · mean · p50 · p95 · p99 · max · stddev     │
+└────────────────────────────────────────────────────────────┘
 
-Apache 2.0 — matching Lattigo's own license.
+  Iterations per operation: 50  (set BENCH_ITERS=N to change)
+  Keys are generated once per demo; only HE ops are timed.
+
+
+┌──────────────────────────────────────────────────────┐
+│  Bench 1 · BGV/BFV – Key Setup + Encrypt + Add + Mul │
+└──────────────────────────────────────────────────────┘
+
+  benchmarking: BGV KeyGen (sk+pk+rlk) ...
+  BGV KeyGen (sk+pk+rlk)                      n=50  
+    min=15.775ms    mean=16.522ms    max=26.817ms    stddev=1.898ms
+    p50=16.044ms    p95=18.562ms     p99=26.817ms
+
+  benchmarking: BGV Encode (16384 slots) ...
+  BGV Encode (16384 slots)                    n=50  
+    min=986µs       mean=1.034ms     max=1.262ms     stddev=50µs
+    p50=1.011ms     p95=1.13ms       p99=1.262ms
+
+  benchmarking: BGV Encrypt ...
+  BGV Encrypt                                 n=50  
+    min=6.443ms     mean=6.556ms     max=7.085ms     stddev=114µs
+    p50=6.508ms     p95=6.711ms      p99=7.085ms
+
+  benchmarking: BGV HAdd (Enc(A) + Enc(B)) ...
+  BGV HAdd (Enc(A) + Enc(B))                  n=50  
+    min=98µs        mean=118µs       max=315µs       stddev=47µs
+    p50=101µs       p95=255µs        p99=315µs
+
+  benchmarking: BGV HMul + Relin (Enc(A) × Enc(B)) ...
+  BGV HMul + Relin (Enc(A) × Enc(B))          n=50  
+    min=7.86ms      mean=8.02ms      max=8.414ms     stddev=134µs
+    p50=7.969ms     p95=8.273ms      p99=8.414ms
+
+  benchmarking: BGV Decrypt + Decode ...
+  BGV Decrypt + Decode                        n=50  
+    min=1.431ms     mean=1.455ms     max=1.622ms     stddev=33µs
+    p50=1.443ms     p95=1.503ms      p99=1.622ms
+
+
+┌──────────────────────────────────────────────────────┐
+│  Bench 2 · CKKS – Encrypt + Dot Product (Mul + InnerSum)│
+└──────────────────────────────────────────────────────┘
+
+  benchmarking: CKKS KeyGen (sk+pk+rlk+galois) ...
+  CKKS KeyGen (sk+pk+rlk+galois)              n=50  
+    min=57.802ms    mean=58.798ms    max=61.607ms    stddev=766µs
+    p50=58.5ms      p95=60.304ms     p99=61.607ms
+
+  benchmarking: CKKS Encode (8192 slots) ...
+  CKKS Encode (8192 slots)                    n=50  
+    min=1.585ms     mean=1.638ms     max=1.972ms     stddev=75µs
+    p50=1.613ms     p95=1.817ms      p99=1.972ms
+
+  benchmarking: CKKS Encrypt ...
+  CKKS Encrypt                                n=50  
+    min=8.055ms     mean=8.158ms     max=8.497ms     stddev=105µs
+    p50=8.109ms     p95=8.38ms       p99=8.497ms
+
+  benchmarking: CKKS MulRelin ...
+  CKKS MulRelin                               n=50  
+    min=7.851ms     mean=7.961ms     max=8.372ms     stddev=104µs
+    p50=7.92ms      p95=8.14ms       p99=8.372ms
+
+  benchmarking: CKKS Rescale ...
+  CKKS Rescale                                n=50  
+    min=9.42ms      mean=9.553ms     max=9.82ms      stddev=101µs
+    p50=9.506ms     p95=9.716ms      p99=9.82ms
+
+  benchmarking: CKKS InnerSum (n=8) ...
+  CKKS InnerSum (n=8)                         n=50  
+    min=32.726ms    mean=33.165ms    max=33.691ms    stddev=291µs
+    p50=33.194ms    p95=33.608ms     p99=33.691ms
+
+  benchmarking: CKKS Full DotProduct (Mul+Rescale+InnerSum) ...
+  CKKS Full DotProduct (Mul+Rescale+InnerSum)  n=50  
+    min=32.69ms     mean=34.015ms    max=41.791ms    stddev=1.549ms
+    p50=33.421ms    p95=36.693ms     p99=41.791ms
+
+  benchmarking: CKKS Decrypt + Decode ...
+  CKKS Decrypt + Decode                       n=50  
+    min=8.873ms     mean=9.755ms     max=12.203ms    stddev=821µs
+    p50=9.465ms     p95=11.524ms     p99=12.203ms
+
+
+┌──────────────────────────────────────────────────────┐
+│  Bench 3 · BGV Multiparty – CKG + Encrypt + CKS + Decrypt│
+└──────────────────────────────────────────────────────┘
+
+  benchmarking: MHE CKG (2 parties, 1 round) ...
+  MHE CKG (2 parties, 1 round)                n=50  
+    min=2.283ms     mean=2.376ms     max=2.495ms     stddev=54µs
+    p50=2.376ms     p95=2.484ms      p99=2.495ms
+
+  benchmarking: MHE Encrypt (under joint pk) ...
+  MHE Encrypt (under joint pk)                n=50  
+    min=1.799ms     mean=1.892ms     max=2.35ms      stddev=107µs
+    p50=1.844ms     p95=2.106ms      p99=2.35ms
+
+  benchmarking: MHE CKS (2 parties, 1 round) ...
+  MHE CKS (2 parties, 1 round)                n=50  
+    min=700µs       mean=789µs       max=928µs       stddev=54µs
+    p50=777µs       p95=886µs        p99=928µs
+
+
+┌──────────────────────────────────────────────────────┐
+│  Bench 4 · Private Search – (record − query)² over 10 records│
+└──────────────────────────────────────────────────────┘
+
+  benchmarking: Search: Sub + MulRelin (match detection) ...
+  Search: Sub + MulRelin (match detection)    n=50  
+    min=3.253ms     mean=3.354ms     max=3.756ms     stddev=90µs
+    p50=3.332ms     p95=3.522ms      p99=3.756ms
+
+  benchmarking: Search: Decrypt result ...
+  Search: Decrypt result                      n=50  
+    min=384µs       mean=387µs       max=405µs       stddev=5µs
+    p50=386µs       p95=401µs        p99=405µs
+
+
+┌──────────────────────────────────────────────────────┐
+│  Bench 5 · Encrypted Counting – 7 ballot additions   │
+└──────────────────────────────────────────────────────┘
+
+  benchmarking: Counting: 7× Add (full tally) ...
+  Counting: 7× Add (full tally)               n=50  
+    min=112µs       mean=112µs       max=122µs       stddev=2µs
+    p50=112µs       p95=113µs        p99=122µs
+
+  benchmarking: Counting: Decrypt tally ...
+  Counting: Decrypt tally                     n=50  
+    min=394µs       mean=398µs       max=428µs       stddev=6µs
+    p50=396µs       p95=407µs        p99=428µs
+
+
+┌──────────────────────────────────────────────────────┐
+│  Bench 6 · Encrypted Average – 6 additions + 1 scalar mul│
+└──────────────────────────────────────────────────────┘
+
+  benchmarking: Average: 6× Add + mulScalar(1/n) + Rescale ...
+  Average: 6× Add + mulScalar(1/n) + Rescale  n=50  
+    min=3.127ms     mean=3.224ms     max=3.5ms       stddev=91µs
+    p50=3.198ms     p95=3.403ms      p99=3.5ms
+
+  benchmarking: Average: Decrypt ...
+  Average: Decrypt                            n=50  
+    min=8.501ms     mean=9.019ms     max=9.395ms     stddev=160µs
+    p50=9.035ms     p95=9.242ms      p99=9.395ms
+
+
+┌──────────────────────────────────────────────────────┐
+│  Bench 7 · ML Inference – DotProduct + Poly ReLU (2 muls)│
+└──────────────────────────────────────────────────────┘
+
+  benchmarking: ML: DotProduct (MulRelin+Rescale+InnerSum) ...
+  ML: DotProduct (MulRelin+Rescale+InnerSum)  n=50  
+    min=26.621ms    mean=27.091ms    max=27.763ms    stddev=204µs
+    p50=27.105ms    p95=27.465ms     p99=27.763ms
+
+  benchmarking: ML: Poly ReLU (0.5z + 0.125z²) ...
+  ML: Poly ReLU (0.5z + 0.125z²)              n=50  
+    min=12.425ms    mean=12.921ms    max=16.563ms    stddev=650µs
+    p50=12.758ms    p95=14.321ms     p99=16.563ms
+
+  benchmarking: ML: Full Inference (DotProduct + ReLU) ...
+  ML: Full Inference (DotProduct + ReLU)      n=50  
+    min=38.994ms    mean=44.729ms    max=170.268ms   stddev=18.836ms
+    p50=40.247ms    p95=61.999ms     p99=170.268ms
+
+
+┌──────────────────────────────────────────────────────┐
+│  Bench 8 · Comparison – Degree-5 Sign Polynomial     │
+└──────────────────────────────────────────────────────┘
+
+  benchmarking: Comparison: sign(x) degree-5 poly (3 MulRelin) ...
+  Comparison: sign(x) degree-5 poly (3 MulRelin)  n=50  
+    min=31.266ms    mean=32.611ms    max=38.448ms    stddev=1.409ms
+    p50=32.11ms     p95=35.55ms      p99=38.448ms
+
+
+┌──────────────────────────────────────────────────────┐
+│  Bench 9 · DB Query – AND (×) and OR (+−×) on encrypted columns│
+└──────────────────────────────────────────────────────┘
+
+  benchmarking: DB AND (MulRelin) ...
+  DB AND (MulRelin)                           n=50  
+    min=2.01ms      mean=2.143ms     max=2.66ms      stddev=117µs
+    p50=2.111ms     p95=2.379ms      p99=2.66ms
+
+  benchmarking: DB OR (Add + Sub + MulRelin) ...
+  DB OR (Add + Sub + MulRelin)                n=50  
+    min=2.061ms     mean=2.202ms     max=2.607ms     stddev=116µs
+    p50=2.151ms     p95=2.402ms      p99=2.607ms
+
+  benchmarking: DB Decrypt result column ...
+  DB Decrypt result column                    n=50  
+    min=404µs       mean=415µs       max=564µs       stddev=24µs
+    p50=406µs       p95=435µs        p99=564µs
+
+
+┌──────────────────────────────────────────────────────┐
+│  Bench 10 · Threshold Check – (value − threshold)²   │
+└──────────────────────────────────────────────────────┘
+
+  benchmarking: Threshold: (v−T)² (MulRelin + Rescale + mulScalar) ...
+  Threshold: (v−T)² (MulRelin + Rescale + mulScalar)  n=50  
+    min=11.84ms     mean=12.479ms    max=21.264ms    stddev=1.303ms
+    p50=12.19ms     p95=13.084ms     p99=21.264ms
+
+
+╔═══════════════════════════════════════════════════════════════════════════════════════════╗
+║  SUMMARY TABLE                                                                            ║
+╠═══════════════════════════════════════════════════════════════════════════════════════════╣
+║  Operation                                        p50       p95       p99      mean       max ║
+╠═══════════════════════════════════════════════════════════════════════════════════════════╣
+║  BGV KeyGen (sk+pk+rlk)                      16.044ms  18.562ms  26.817ms  16.522ms  26.817ms ║
+║  BGV Encode (16384 slots)                     1.011ms    1.13ms   1.262ms   1.034ms   1.262ms ║
+║  BGV Encrypt                                  6.508ms   6.711ms   7.085ms   6.556ms   7.085ms ║
+║  BGV HAdd (Enc(A) + Enc(B))                     101µs     255µs     315µs     118µs     315µs ║
+║  BGV HMul + Relin (Enc(A) × Enc(B))           7.969ms   8.273ms   8.414ms    8.02ms   8.414ms ║
+║  BGV Decrypt + Decode                         1.443ms   1.503ms   1.622ms   1.455ms   1.622ms ║
+║  CKKS KeyGen (sk+pk+rlk+galois)                58.5ms  60.304ms  61.607ms  58.798ms  61.607ms ║
+║  CKKS Encode (8192 slots)                     1.613ms   1.817ms   1.972ms   1.638ms   1.972ms ║
+║  CKKS Encrypt                                 8.109ms    8.38ms   8.497ms   8.158ms   8.497ms ║
+║  CKKS MulRelin                                 7.92ms    8.14ms   8.372ms   7.961ms   8.372ms ║
+║  CKKS Rescale                                 9.506ms   9.716ms    9.82ms   9.553ms    9.82ms ║
+║  CKKS InnerSum (n=8)                         33.194ms  33.608ms  33.691ms  33.165ms  33.691ms ║
+║  CKKS Full DotProduct (Mul+Rescale+InnerSu…  33.421ms  36.693ms  41.791ms  34.015ms  41.791ms ║
+║  CKKS Decrypt + Decode                        9.465ms  11.524ms  12.203ms   9.755ms  12.203ms ║
+║  MHE CKG (2 parties, 1 round)                 2.376ms   2.484ms   2.495ms   2.376ms   2.495ms ║
+║  MHE Encrypt (under joint pk)                 1.844ms   2.106ms    2.35ms   1.892ms    2.35ms ║
+║  MHE CKS (2 parties, 1 round)                   777µs     886µs     928µs     789µs     928µs ║
+║  Search: Sub + MulRelin (match detection)     3.332ms   3.522ms   3.756ms   3.354ms   3.756ms ║
+║  Search: Decrypt result                         386µs     401µs     405µs     387µs     405µs ║
+║  Counting: 7× Add (full tally)                  112µs     113µs     122µs     112µs     122µs ║
+║  Counting: Decrypt tally                        396µs     407µs     428µs     398µs     428µs ║
+║  Average: 6× Add + mulScalar(1/n) + Resca…    3.198ms   3.403ms     3.5ms   3.224ms     3.5ms ║
+║  Average: Decrypt                             9.035ms   9.242ms   9.395ms   9.019ms   9.395ms ║
+║  ML: DotProduct (MulRelin+Rescale+InnerSum)  27.105ms  27.465ms  27.763ms  27.091ms  27.763ms ║
+║  ML: Poly ReLU (0.5z + 0.125z²)              12.758ms  14.321ms  16.563ms  12.921ms  16.563ms ║
+║  ML: Full Inference (DotProduct + ReLU)      40.247ms  61.999ms  170.268ms  44.729ms  170.268ms ║
+║  Comparison: sign(x) degree-5 poly (3 MulR…   32.11ms   35.55ms  38.448ms  32.611ms  38.448ms ║
+║  DB AND (MulRelin)                            2.111ms   2.379ms    2.66ms   2.143ms    2.66ms ║
+║  DB OR (Add + Sub + MulRelin)                 2.151ms   2.402ms   2.607ms   2.202ms   2.607ms ║
+║  DB Decrypt result column                       406µs     435µs     564µs     415µs     564µs ║
+║  Threshold: (v−T)² (MulRelin + Rescale …      12.19ms  13.084ms  21.264ms  12.479ms  21.264ms ║
+╚═══════════════════════════════════════════════════════════════════════════════════════════╝
+```
+
+```
+% go run .                                         
+┌────────────────────────────────────────────────────────────┐
+│  Lattigo v6 – Holistic Homomorphic Encryption Demo         │
+│  https://github.com/tuneinsight/lattigo                    │
+└────────────────────────────────────────────────────────────┘
+
+  10 demos covering the core HE use-case landscape:
+  BGV integers · CKKS floats · Multiparty · Search · Counting
+  Averages · ML inference · Comparison · DB queries · Thresholds
+
+┌──────────────────────────────────────────────────────┐
+│  Demo 1 · BGV/BFV – Exact Integer Batch Arithmetic   │
+└──────────────────────────────────────────────────────┘
+  Encrypt two integer vectors; add and multiply them homomorphically.
+  Note: BFV in Lattigo v6 is BGV with a PlaintextModulus — same package.
+
+  ▸ Results (first 5 of 16384 slots, mod t=65537)
+    A     B     │ Add(HE)  Ref      │ Mul(HE)  Ref     
+    ──────────────────────────────────────────────────
+    0     384   │ 384      384      │ 0        0       
+    1     383   │ 384      384      │ 383      383     
+    2     382   │ 384      384      │ 764      764     
+    3     381   │ 384      384      │ 1143     1143    
+    4     380   │ 384      384      │ 1520     1520    
+
+  ✅  All 16 384 slots verified correct
+
+┌──────────────────────────────────────────────────────┐
+│  Demo 2 · CKKS – Approximate Real Arithmetic (Dot Product)│
+└──────────────────────────────────────────────────────┘
+  Encrypt two float vectors and compute their dot product homomorphically.
+
+  ▸ Dot product result
+    Reference: -10.64000000
+    HE result: -10.64000003
+    Error:     3.216e-08
+
+  ✅  CKKS dot product correct to ~10 decimal places
+
+┌──────────────────────────────────────────────────────┐
+│  Demo 3 · BGV Multiparty – 2-of-2 Collective Decryption│
+└──────────────────────────────────────────────────────┘
+  Alice and Bob hold secret-key shares. Neither can decrypt alone.
+  CKG: joint public key.  CKS: collaborative decryption.
+
+  ▸ Collective decryption result
+    slot[0]: expected 7     got 7     ✓
+    slot[1]: expected 42    got 42    ✓
+    slot[2]: expected 99    got 99    ✓
+    slot[3]: expected 256   got 256   ✓
+
+  ✅  2-of-2 collective decryption succeeded
+
+┌──────────────────────────────────────────────────────┐
+│  Demo 4 · Private Search in an Encrypted File        │
+└──────────────────────────────────────────────────────┘
+  The server holds an encrypted word list.
+  The client submits an encrypted query — server never sees the keyword.
+  Match detection: (record − query)² == 0  ⟹  match found.
+  Generated search file: search_data.txt (10 records)
+
+  ▸ Query: "grape"  (encrypted; server does not see it)
+
+  ▸ Search results (server returns match flags to client)
+    slot[ 0]  apple         → no match
+    slot[ 1]  banana        → no match
+    slot[ 2]  cherry        → no match
+    slot[ 3]  date          → no match
+    slot[ 4]  elderberry    → no match
+    slot[ 5]  fig           → no match
+    slot[ 6]  grape         → MATCH ✓
+    slot[ 7]  honeydew      → no match
+    slot[ 8]  kiwi          → no match
+    slot[ 9]  lemon         → no match
+
+  ✅  Private search found "grape" without revealing the query
+
+┌──────────────────────────────────────────────────────┐
+│  Demo 5 · Encrypted Counting – Private Vote Tally    │
+└──────────────────────────────────────────────────────┘
+  Each voter encrypts their ballot (1=yes, 0=no).
+  The tallier sums ciphertexts; only the final total is decrypted.
+
+  ▸ Casting 7 encrypted ballots
+    Voter 1: [encrypted yes]
+    Voter 2: [encrypted yes]
+    Voter 3: [encrypted no ]
+    Voter 4: [encrypted yes]
+    Voter 5: [encrypted no ]
+    Voter 6: [encrypted yes]
+    Voter 7: [encrypted yes]
+
+  ▸ Tally result (decrypted by election authority)
+    Homomorphic tally: 5 yes votes
+    Reference:         5 yes votes
+
+  ✅  Vote tally correct — individual ballots never decrypted
+
+┌──────────────────────────────────────────────────────┐
+│  Demo 6 · Encrypted Average – Σ values × (1/count)   │
+└──────────────────────────────────────────────────────┘
+  Compute the mean of 6 encrypted sensor readings.
+  avg = Enc(sum) × (1/n)  — division by a plaintext constant.
+
+  ▸ Encrypting 6 sensor readings
+    sensor[0] = 23.1  [encrypted]
+    sensor[1] = 19.8  [encrypted]
+    sensor[2] = 25.4  [encrypted]
+    sensor[3] = 22.7  [encrypted]
+    sensor[4] = 20.5  [encrypted]
+    sensor[5] = 24.3  [encrypted]
+
+  ▸ Average result
+    Reference average: 22.633333
+    HE average:        22.633333
+    Error:             1.793e-09
+
+  ✅  Encrypted average correct to 6+ decimal places
+
+┌──────────────────────────────────────────────────────┐
+│  Demo 7 · Encrypted ML Inference – Linear Layer + Poly Activation│
+└──────────────────────────────────────────────────────┘
+  Simulate one neuron: z = w·x,  a ≈ ReLU(z)  using CKKS.
+  Polynomial ReLU approx:  a ≈ 0.5·z + 0.125·z²
+
+  ▸ Input
+    weights  w = [0.5 -1.2 0.8 0.3]
+    features x = [1 2 -0.5 3]
+
+  ▸ Inference result
+    z = w·x  (reference):        -1.400000
+    a = ReLU_approx(z)  ref:     -0.455000
+    a = ReLU_approx(z)  HE:      -0.455002
+    Error:                        1.514e-06
+
+  ✅  Encrypted ML inference complete
+
+┌──────────────────────────────────────────────────────┐
+│  Demo 8 · Homomorphic Comparison – Polynomial Sign Approximation│
+└──────────────────────────────────────────────────────┘
+  CKKS has no native comparison gate.
+  Approximate sign(x) with a degree-5 minimax polynomial.
+  step(x) = (1 + sign(x)) / 2  →  ≈0 if x<0, ≈1 if x>0
+
+  ▸ Computing step(x) for several encrypted inputs
+    x        step(x) ref    step(x) HE     error     
+    ──────────────────────────────────────────────────
+    -0.80    0.229360       0.229358       2.498e-06
+    -0.30    0.247683       0.247683       1.724e-07
+    0.00     0.500000       0.500000       3.260e-09
+    0.40     0.807520       0.807520       3.956e-07
+    0.90     0.691722       0.691725       3.228e-06
+
+  ✅  Encrypted comparison (step function) approximated homomorphically
+
+┌──────────────────────────────────────────────────────┐
+│  Demo 9 · Encrypted Database Query – AND/OR on Encrypted Columns│
+└──────────────────────────────────────────────────────┘
+  Database rows encrypted as BGV integer slots.
+  Query: active=1 AND premium=1  →  AND(a,b) = a×b
+  No row data is revealed to the query processor.
+
+  ▸ Encrypting columns
+    active[] and premium[] columns encrypted.
+
+  ▸ Query: active AND premium  (homomorphic multiplication)
+
+  ▸ Query results
+    Name     Active   Premium   AND    OR   
+    ──────────────────────────────────────────
+    Alice    1        1         1      1    
+    Bob      1        0         0      1    
+    Carol    0        1         0      1    
+    Dave     1        1         1      1    
+    Eve      0        0         0      0    
+    Frank    1        1         1      1    
+    Grace    0        1         0      1    
+    Heidi    1        0         0      1    
+
+  ✅  Encrypted AND/OR queries executed without decrypting columns
+
+┌──────────────────────────────────────────────────────┐
+│  Demo 10 · Encrypted Threshold Check – (value − threshold)²│
+└──────────────────────────────────────────────────────┘
+  Check whether encrypted values are near/above a threshold.
+  Proximity: f(v) = (v - T)²   →  0 = exact match, grows with distance.
+  Values are normalized to [-1,1] before the sign polynomial check.
+
+  ▸ Threshold T=50, values encrypted and compared homomorphically
+    value    (v-T)²  ref  (v-T)²  HE     error     
+    ──────────────────────────────────────────────────
+    30.0     400.00       400.00         9.514e-07   [below/at threshold]
+    48.0     4.00         4.00           6.231e-06   [below/at threshold]
+    50.0     0.00         -0.00          3.401e-07   [below/at threshold]
+    55.0     25.00        25.00          8.383e-07   [above threshold]
+    72.0     484.00       484.00         5.941e-06   [above threshold]
+
+  ✅  Encrypted threshold proximity computed without revealing values
+
+╔════════════════════════════════════════════════════════════╗
+║  All 10 demos completed successfully! 🎉                   ║
+╚════════════════════════════════════════════════════════════╝
+```
+
