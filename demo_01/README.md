@@ -117,7 +117,19 @@ Before: scale = 2^40,  Q at level L
 After:  scale = 2^20,  Q at level L-1
 ```
 
+```
+After multiplication: Values have grown too large
+↓
+Divide by the scaling factor (2^logP)
+↓
+Round to integers
+↓
+Reduce the ciphertext modulus (shrinks Q)
+```
+
 Each multiplication + rescale consumes one level from your budget. When levels reach zero, no further multiplications are possible.
+
+Rescaling is like trimming excess precision to keep numbers manageable. Each rescaling reduces your "budget" (logQ decreases).
 
 ---
 
@@ -128,7 +140,12 @@ Each multiplication + rescale consumes one level from your budget. When levels r
 Using the secret key to recover an approximate plaintext polynomial:
 
 ```
+Ciphertext: (c₀, c₁)
+Secret key: sk
+↓
 m(x) ≈ c₀ + c₁ × sk
+↓
+Result is a polynomial with scaled numbers
 ```
 
 ### Step 8: Decode (polynomial → numbers)
@@ -139,11 +156,31 @@ The polynomial is decoded (via FFT) back into an array of complex numbers, then 
 Polynomial coefficient:  3217
 Divide by scale:         3217 ÷ 1024  =  3.1416...
 Result:                  ≈ 3.14159  (with small error)
+
+Polynomial coefficients: [3217, 0, 0, 0]
+↓
+Divide by scaling factor: 3217 ÷ 1024 = 3.1416...
+↓
+Result: ≈ 3.14159 (with small error)
 ```
 
-The small error is expected. It comes from two sources:
+The small error is expected. It comes from 2 sources:
 - The encryption noise added during Step 4.
 - Rounding accumulated during rescaling in Step 6c.
+
+## Summary
+```
+ENCRYPTION:
+3.14.. → Scale (×1024) → 3217 → Encode to Polynomial → RLWE Encrypt → (c₀, c₁)
+
+COMPUTATION:
+(c₀, c₁) + (d₀, d₁) = (c₀+d₀, c₁+d₁)  [Addition]
+(c₀, c₁) × (d₀, d₁) = Relinearize(c₀d₀, c₀d₁+c₁d₀, c₁d₁)  [Multiplication]
+                    → Rescale (divide by 1024, shrink modulus)
+
+DECRYPTION:
+(c₀, c₁) → m = c₀ + c₁×sk → Decode → Divide by 1024 → ~3.14...
+```
 
 ---
 
