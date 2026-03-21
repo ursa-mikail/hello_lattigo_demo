@@ -273,6 +273,18 @@ After L multiplies: Q exhausted,  no more multiplications possible
 - Approximate arithmetic is acceptable for ML, statistics, and signal processing.
 - Post-quantum secure (RLWE hardness is quantum-resistant).
 
+```
+- Packing: One ciphertext can hold multiple numbers (like a vector), not just a single value. This is why logN determines "slots" - you can encrypt an entire array at once.
+
+- Error is expected: Unlike traditional encryption where errors mean failure, in CKKS, small rounding errors are normal and acceptable. It's designed for approximate computations.
+
+- Budget management: Each multiplication consumes rescaling operations. Once logQ becomes too small, no more multiplications are possible. This is why you must know your computation depth beforehand.
+
+- Polynomials are the container: Everything is represented as polynomials with coefficients modulo Q. Operations are polynomial additions and multiplications modulo (xⁿ + 1).
+
+This scheme is powerful because it can handle real and complex numbers efficiently, making it practical for real-world applications like encrypted machine learning.
+```
+
 ### Limitations
 
 - Results are approximate — not suitable for exact integer arithmetic.
